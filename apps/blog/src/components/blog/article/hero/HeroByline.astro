@@ -15,7 +15,7 @@ const dark = tone === 'dark'
 
 <div class:list={['flex flex-wrap items-center gap-x-5 gap-y-3 text-[15px]', dark ? 'text-white' : 'text-dark', className]}>
   <span class="flex items-center gap-3 font-semibold">
-    <span aria-hidden="true" class:list={['grid size-10 place-items-center rounded-full font-heading font-extrabold', dark ? 'bg-white text-art-strong' : 'bg-art text-white']}>{initial}</span>
+    <span aria-hidden="true" class:list={['flex size-10 shrink-0 items-center justify-center rounded-full pt-[3px] font-heading text-base font-extrabold leading-none', dark ? 'bg-white text-art-strong' : 'bg-art text-white']}>{initial}</span>
     {article.author?.url
       ? <>Por <a href={article.author.url} class="underline underline-offset-4">{name}</a></>
       : <>Por {name}</>}

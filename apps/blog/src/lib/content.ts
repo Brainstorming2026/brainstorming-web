@@ -2,6 +2,7 @@ import type { Article } from '@/data/articles'
 import type { Category, Post } from '@/data/posts'
 import { articles as staticArticles } from '@/data/articles'
 import { allPosts as staticAllPosts, categories as staticCategories, featuredPost as staticFeatured, popularPosts as staticPopular, quickPosts as staticQuick, relatedPosts as staticRelated } from '@/data/posts'
+import { categoriesWithPosts as withPosts } from '@/lib/categories-with-posts'
 import { CmsError, cmsGet, contentSource } from '@/lib/cms/client'
 import { articlesResponse, categoriesResponse } from '@/lib/cms/contract'
 import { toArticle, toCategory, toPost } from '@/lib/cms/mappers'
@@ -48,14 +49,15 @@ async function fromCms(): Promise<BlogContent> {
   // Más reciente primero; a igual fecha editorial, el orden de publicación.
   const sorted = [...published].sort((a, b) => b.editorialDate.localeCompare(a.editorialDate) || b.publishedAt.localeCompare(a.publishedAt))
   const posts = sorted.map(toPost)
-  return { source: 'cms', articles: sorted.map(toArticle), categories: cmsCategories.map(toCategory), allPosts: posts, ...homeLists(posts) }
+  const categories = withPosts(cmsCategories.map(toCategory), posts)
+  return { source: 'cms', articles: sorted.map(toArticle), categories, allPosts: posts, ...homeLists(posts) }
 }
 
 function fromStatic(): BlogContent {
   return {
     source: 'static',
     articles: staticArticles,
-    categories: staticCategories,
+    categories: withPosts(staticCategories, staticAllPosts),
     featuredPost: staticFeatured,
     quickPosts: staticQuick,
     popularPosts: staticPopular,

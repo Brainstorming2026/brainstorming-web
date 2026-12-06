@@ -26,6 +26,7 @@ const icons: Record<string, { src: string }> = {
   'branding': iconBranding,
   'desarrollo-web': iconDesarrollo,
 }
+// Solo las categorías del CMS que tienen guías publicadas: aparecen solas al publicar la primera guía.
 const categories = [...new Map(guides.map(guide => [guide.category, guide])).values()]
   .sort((a, b) => a.categoryOrder - b.categoryOrder || a.categoryLabel.localeCompare(b.categoryLabel, 'es'))
   .map(guide => ({ key: guide.category, label: guide.categoryLabel, icon: icons[guide.category] ?? iconFallback }))
@@ -69,8 +70,6 @@ const categories = [...new Map(guides.map(guide => [guide.category, guide])).val
       <div id="guias-groups" class="relative z-10 flex flex-col gap-4 px-[48px] pt-[50px] pb-16">
         {categories.map((cat) => {
           const catGuides = guides.filter(guia => guia.category === cat.key)
-          if (catGuides.length === 0)
-return null
           return (
             <div class="category-group grid grid-cols-1 items-start gap-4 sm:grid-cols-2" data-category-group={cat.key}>
               {catGuides.map(guia => (

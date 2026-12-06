@@ -20,7 +20,7 @@ const fallbackCategories = {
   'inbound-marketing': { label: 'Inbound Marketing', order: 2 },
   'smart-selling': { label: 'Smart Selling', order: 3 },
   'branding': { label: 'Branding', order: 6 },
-  'desarrollo-web': { label: 'Desarrollo web', order: 7 },
+  'desarrollo-web': { label: 'Desarrollo Web', order: 7 },
 } as const
 
 type FallbackGuide = Omit<Guide, 'categoryLabel' | 'categoryOrder' | 'category'> & { category: keyof typeof fallbackCategories }

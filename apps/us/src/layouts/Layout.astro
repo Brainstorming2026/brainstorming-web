@@ -23,7 +23,7 @@ const path = Astro.url.pathname.replace(/^\/es(?=\/|$)/, '') || '/'
 const canonicalEn = new URL(localizePath(path, 'en'), site).href
 const canonicalEs = new URL(localizePath(path, 'es'), site).href
 const canonical = lang === 'es' ? canonicalEs : canonicalEn
-const ogImage = new URL('/og/growth-planning-v2.jpg', site).href
+const ogImage = new URL('/og/growth-planning-illustrated.jpg', site).href
 const ogLocale = { en: 'en_US', es: 'es_PE' }
 
 // Entity graph for search engines and AI answer engines: who offers what, where.

@@ -12,7 +12,7 @@ interface Props {
   publishedTime?: string
   modifiedTime?: string
 }
-const { title, description, image = '/og/brainstorming.jpg', imageAlt = title, noindex = false, type = 'website', structuredData = [], publishedTime, modifiedTime } = Astro.props
+const { title, description, image = '/og/blog-illustrated.jpg', imageAlt = title, noindex = false, type = 'website', structuredData = [], publishedTime, modifiedTime } = Astro.props
 const site = Astro.site!
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/'
 const canonical = new URL(path, site).href
@@ -61,7 +61,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
 <meta property="og:locale" content="es_PE" />
 <meta property="og:image" content={imageUrl} />
 <meta property="og:image:alt" content={imageAlt} />
-{image === '/og/brainstorming.jpg' && (
+{image === '/og/blog-illustrated.jpg' && (
 <>
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />

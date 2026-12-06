@@ -1,33 +1,32 @@
 import type { ImageMetadata } from 'astro'
 import { guideCoverUrl, guidePdfUrl } from '../../../../config/guide-files.ts'
 
-export type GuideCategory
-  = | 'branding'
-    | 'desarrollo-web'
-    | 'inbound-marketing'
-    | 'optimizacion'
-    | 'inbound-sales'
-
 export interface Guide {
   slug: string
   image: ImageMetadata | string
-  category: GuideCategory
+  /** Enlace de la categoría del CMS (la misma taxonomía de los artículos y del menú Soluciones). */
+  category: string
+  categoryLabel: string
+  /** Posición de la categoría en el CMS; ordena el filtro del catálogo. */
+  categoryOrder: number
   title: string
   /** Ruta local (corte estático) o URL publicada y validada del CMS. */
   pdf: string
   featured?: boolean
 }
 
-export const categoryLabels: Record<GuideCategory, string> = {
-  'branding': 'Branding',
-  'desarrollo-web': 'Desarrollo web',
-  'inbound-marketing': 'Inbound Marketing',
-  'optimizacion': 'Optimización de Procesos y CX',
-  'inbound-sales': 'Smart Selling',
-}
+/** Categorías del catálogo de respaldo, con el mismo enlace y orden que en el CMS. */
+const fallbackCategories = {
+  'inbound-marketing': { label: 'Inbound Marketing', order: 2 },
+  'smart-selling': { label: 'Smart Selling', order: 3 },
+  'branding': { label: 'Branding', order: 6 },
+  'desarrollo-web': { label: 'Desarrollo web', order: 7 },
+} as const
+
+type FallbackGuide = Omit<Guide, 'categoryLabel' | 'categoryOrder' | 'category'> & { category: keyof typeof fallbackCategories }
 
 // Catálogo de respaldo sin copias de portadas ni PDF locales.
-export const guides: Guide[] = [
+const fallbackGuides: FallbackGuide[] = [
   { slug: '8-secretos-crear-tu-logo', image: guideCoverUrl('8-secretos-crear-tu-logo'), category: 'branding', title: '8 secretos que tu diseñador nunca te dirá al momento de crear tu logo (el #6 lo aplicó Coca Cola)', pdf: guidePdfUrl('8-secretos-crear-tu-logo'), featured: true },
   { slug: 'medidas-imagenes-facebook', image: guideCoverUrl('medidas-imagenes-facebook'), category: 'branding', title: 'Medidas de imágenes en Facebook', pdf: guidePdfUrl('medidas-imagenes-facebook') },
   { slug: 'medidas-imagenes-instagram', image: guideCoverUrl('medidas-imagenes-instagram'), category: 'branding', title: 'Medidas de imágenes en Instagram', pdf: guidePdfUrl('medidas-imagenes-instagram') },
@@ -52,6 +51,12 @@ export const guides: Guide[] = [
   { slug: 'contratar-equipo-trabajo-exitoso', image: guideCoverUrl('contratar-equipo-trabajo-exitoso'), category: 'inbound-marketing', title: 'La receta infalible de Google para contratar un equipo de trabajo exitoso', pdf: guidePdfUrl('contratar-equipo-trabajo-exitoso') },
   { slug: 'likes-no-generan-ventas', image: guideCoverUrl('likes-no-generan-ventas'), category: 'inbound-marketing', title: '¿Necesitas más likes en tus post para generar más ventas, cierto? ¡FALSO!', pdf: guidePdfUrl('likes-no-generan-ventas') },
   { slug: 'preguntas-contratar-proveedor', image: guideCoverUrl('preguntas-contratar-proveedor'), category: 'inbound-marketing', title: 'Impactante reporte revela 5 preguntas que deberías realizar antes de contratar a un proveedor de servicios digitales', pdf: guidePdfUrl('preguntas-contratar-proveedor') },
-  { slug: 'prospectos-aliados-de-por-vida', image: guideCoverUrl('prospectos-aliados-de-por-vida'), category: 'inbound-sales', title: '7 infalibles pasos para hacer de tus prospectos un aliado de por vida', pdf: guidePdfUrl('prospectos-aliados-de-por-vida') },
-  { slug: 'conseguir-clientes-en-linea', image: guideCoverUrl('conseguir-clientes-en-linea'), category: 'inbound-sales', title: '5 sencillos pasos para conseguir más clientes en línea, ¡que harán estallar tus ventas!', pdf: guidePdfUrl('conseguir-clientes-en-linea') },
+  { slug: 'prospectos-aliados-de-por-vida', image: guideCoverUrl('prospectos-aliados-de-por-vida'), category: 'smart-selling', title: '7 infalibles pasos para hacer de tus prospectos un aliado de por vida', pdf: guidePdfUrl('prospectos-aliados-de-por-vida') },
+  { slug: 'conseguir-clientes-en-linea', image: guideCoverUrl('conseguir-clientes-en-linea'), category: 'smart-selling', title: '5 sencillos pasos para conseguir más clientes en línea, ¡que harán estallar tus ventas!', pdf: guidePdfUrl('conseguir-clientes-en-linea') },
 ]
+
+export const guides: Guide[] = fallbackGuides.map(guide => ({
+  ...guide,
+  categoryLabel: fallbackCategories[guide.category].label,
+  categoryOrder: fallbackCategories[guide.category].order,
+}))

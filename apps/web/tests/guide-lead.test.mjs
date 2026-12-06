@@ -12,7 +12,7 @@ const fixture = {
   slug: 'posicionar-marca-google',
   publishedAt: '2026-10-21T10:00:00.000Z',
   title: 'Título publicado nuevo',
-  category: 'desarrollo-web',
+  category: { slug: 'desarrollo-web', label: 'Desarrollo web', sortOrder: 7 },
   featured: true,
   cover: { url: 'https://files.brainstorming.la/nueva.webp', contentType: 'image/webp', sizeBytes: 123, fileName: 'nueva.webp' },
   pdf: { url: 'https://files.brainstorming.la/nueva.pdf', contentType: 'application/pdf', sizeBytes: 456, fileName: 'nueva.pdf' },

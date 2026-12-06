@@ -3,7 +3,6 @@ import type { Guide } from '@/data/guides'
 import { Image } from 'astro:assets'
 import heroBg from '@/assets/guides/hero-bg.webp'
 import heroImg from '@/assets/guides/hero-image.webp'
-import { categoryLabels } from '@/data/guides'
 import iconDownload from '@/icons/guias-download.svg'
 import GuideCover from '../../../../../shared/GuideCover.astro'
 
@@ -61,7 +60,7 @@ const featuredGuides = Astro.props.guides.filter(guia => guia.featured)
               alt=""
               class="h-[220px] w-full rounded-[16px] object-cover"
             />
-            <p class="mt-4 text-[14px] text-white/60">{categoryLabels[guia.category]}</p>
+            <p class="mt-4 text-[14px] text-white/60">{guia.categoryLabel}</p>
             <h3 class="mt-2 font-heading text-[18px] font-bold leading-[26px] text-white">
               {guia.title}
             </h3>

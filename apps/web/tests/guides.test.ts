@@ -10,7 +10,7 @@ const fixture = {
   slug: 'guia-nueva',
   publishedAt: '2026-10-21T10:00:00.000Z',
   title: 'Una guía nueva',
-  category: 'optimizacion',
+  category: { slug: 'automatizacion-ia', label: 'Automatización de Procesos con IA', sortOrder: 4 },
   featured: true,
   cover: { url: 'https://files.brainstorming.la/cover.webp', contentType: 'image/webp', sizeBytes: 100, fileName: 'cover.webp' },
   pdf: { url: 'https://files.brainstorming.la/guide.pdf', contentType: 'application/pdf', sizeBytes: 200, fileName: 'guide.pdf' },
@@ -21,17 +21,19 @@ test('el catálogo adapta una guía nueva sin depender de imágenes o PDF estát
   assert.deepEqual(toGuide(guides[0]!), {
     slug: 'guia-nueva',
     title: 'Una guía nueva',
-    category: 'optimizacion',
+    category: 'automatizacion-ia',
+    categoryLabel: 'Automatización de Procesos con IA',
+    categoryOrder: 4,
     featured: true,
     image: fixture.cover.url,
     pdf: fixture.pdf.url,
   })
 })
 
-test('rechaza slugs repetidos, categorías desconocidas y archivos con MIME incorrecto', () => {
+test('rechaza slugs repetidos, categorías mal formadas y archivos con MIME incorrecto', () => {
   for (const guides of [
     [fixture, fixture],
-    [{ ...fixture, category: 'categoria-inventada' }],
+    [{ ...fixture, category: 'branding' }],
     [{ ...fixture, pdf: { ...fixture.pdf, contentType: 'text/html' } }],
   ]) {
     assert.equal(guidesResponse.safeParse({ guides }).success, false)

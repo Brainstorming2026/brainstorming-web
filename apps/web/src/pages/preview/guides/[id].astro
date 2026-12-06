@@ -2,7 +2,6 @@
 import { CMS_API_URL } from 'astro:env/server'
 import { z } from 'zod'
 import SmartImage from '@/components/common/SmartImage.astro'
-import { categoryLabels } from '@/data/guides'
 import Layout from '@/layouts/Layout.astro'
 
 export const prerender = false
@@ -12,7 +11,7 @@ Astro.response.headers.set('Referrer-Policy', 'no-referrer')
 const file = z.object({ url: z.url(), fileName: z.string() })
 const schema = z.object({
   title: z.string(),
-category: z.enum(['branding', 'desarrollo-web', 'inbound-marketing', 'optimizacion', 'inbound-sales']).nullable(),
+category: z.object({ slug: z.string(), label: z.string() }).nullable(),
   status: z.enum(['draft', 'published', 'changed']),
 cover: file.nullable(),
 pdf: file.nullable(),
@@ -56,7 +55,7 @@ const labels = { draft: 'Borrador', published: 'Publicado', changed: 'Con cambio
           <section class="bg-mist px-6 py-16">
             <div class="mx-auto max-w-[480px] rounded-[16px] bg-white p-4">
               {guide.cover && <SmartImage src={guide.cover.url} alt={guide.title} class="h-auto w-full rounded-[12px] object-cover" loading="eager" />}
-              {guide.category && <p class="mt-3 text-[13px] text-primary">{categoryLabels[guide.category]}</p>}
+              {guide.category && <p class="mt-3 text-[13px] text-primary">{guide.category.label}</p>}
               <h1 class="mt-1 font-heading text-[20px] font-bold leading-[28px] text-ink">{guide.title}</h1>
               {guide.pdf && <a href={guide.pdf.url} target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex rounded-[10px] bg-primary px-5 py-3 font-heading text-sm font-bold text-white">Abrir PDF</a>}
             </div>

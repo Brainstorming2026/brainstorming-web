@@ -79,7 +79,7 @@ export const publishedGuideSchema = z.object({
   slug: z.string(),
   publishedAt: z.string(),
   title: z.string(),
-  category: z.string(),
+  category: z.object({ slug: z.string(), label: z.string() }),
   featured: z.boolean(),
   cover: file,
   pdf: file,

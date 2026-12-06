@@ -7,7 +7,11 @@ const publishedGuide = z.object({
   slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
   publishedAt: z.iso.datetime(),
   title: z.string().trim().min(1),
-  category: z.enum(['branding', 'desarrollo-web', 'inbound-marketing', 'optimizacion', 'inbound-sales']),
+  category: z.object({
+    slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+    label: z.string().trim().min(1),
+    sortOrder: z.number().int(),
+  }),
   featured: z.boolean(),
   cover: file.extend({ contentType: z.enum(['image/jpeg', 'image/png', 'image/webp']) }),
   pdf: file.extend({ contentType: z.literal('application/pdf') }),
@@ -19,7 +23,7 @@ export const guidesResponse = z.object({ guides: z.array(publishedGuide) }).refi
 
 /** Capa anticorrupción: el diseño conserva su modelo y no conoce el contrato del CMS. */
 export function toGuide(guide: z.infer<typeof publishedGuide>): Guide {
-  return { slug: guide.slug, title: guide.title, category: guide.category, featured: guide.featured, image: guide.cover.url, pdf: guide.pdf.url }
+  return { slug: guide.slug, title: guide.title, category: guide.category.slug, categoryLabel: guide.category.label, categoryOrder: guide.category.sortOrder, featured: guide.featured, image: guide.cover.url, pdf: guide.pdf.url }
 }
 
 /** Solo el CDN de archivos y el Worker local explícitamente configurado. Nunca URL del visitante. */

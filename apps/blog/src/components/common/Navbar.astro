@@ -7,14 +7,12 @@ const currentPath = Astro.url.pathname
 // Las categorías vienen del CMS (mismo orden que el menú "Soluciones" de la web). `short` es la versión compacta
 // para la barra horizontal; el menú móvil usa el nombre completo.
 const SHORT_LABELS: Record<string, string> = { 'automatizacion-ia': 'Automatización con IA' }
-const navLinks = [
-  { label: 'Blog', short: 'Blog', href: '/' },
-  ...categories.map(category => ({
-    label: category.label,
-    short: SHORT_LABELS[category.slug] ?? category.label,
-    href: `/${category.slug}`,
-  })),
-]
+// El logo lleva al inicio del blog, por eso no hay ítem "Blog" en el menú.
+const navLinks = categories.map(category => ({
+  label: category.label,
+  short: SHORT_LABELS[category.slug] ?? category.label,
+  href: `/${category.slug}`,
+}))
 ---
 
 <header class="sticky top-0 z-50 border-b border-black/10 bg-white">

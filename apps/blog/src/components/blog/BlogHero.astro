@@ -38,13 +38,21 @@ import { featuredPost, quickPosts } from '@/lib/content'
 </section>
 
 <script>
-import { registerMotion, revealClip, staggerGrid } from '@/lib/motion'
+import { ensureGsap, registerMotion, revealClip, staggerGrid } from '@/lib/motion'
 
 registerMotion(() => {
   const featured = document.querySelector<HTMLElement>('#blog-hero-featured')
   if (featured)
     revealClip(featured, { direction: 'up', scrollTrigger: false })
 
-  staggerGrid(document.querySelectorAll('#blog-hero-grid > *'))
+  // Las cards van justo bajo el hero: deben aparecer en cuanto asoman, sin esperar a scrollear.
+  staggerGrid(document.querySelectorAll('#blog-hero-grid > *'), { start: 'top bottom' })
+
+  // Imágenes y fuentes cambian la altura tras el primer cálculo; recalcula posiciones al terminar de cargar.
+  const { ScrollTrigger } = ensureGsap()
+  if (document.readyState === 'complete')
+    ScrollTrigger.refresh()
+  else
+    window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true })
 })
 </script>

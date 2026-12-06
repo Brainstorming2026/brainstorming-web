@@ -11,6 +11,8 @@ interface StaggerGridOptions {
   itemDuration?: number
   /** Override del espaciado entre items del batch. */
   itemStagger?: number
+  /** Punto del viewport donde dispara la entrada. Default 'top 88%'; 'top bottom' revela en cuanto el item asoma. */
+  start?: string
 }
 
 /**
@@ -19,7 +21,7 @@ interface StaggerGridOptions {
  * por item, más barato en secciones con muchos elementos.
  */
 export function staggerGrid(items: Element[] | NodeListOf<Element>, options: StaggerGridOptions = {}) {
-  const { variant = 'wipe', rotateFrom = 0, itemDuration = duration.gridItem, itemStagger = duration.cardStagger } = options
+  const { variant = 'wipe', rotateFrom = 0, itemDuration = duration.gridItem, itemStagger = duration.cardStagger, start = 'top 88%' } = options
   const list = Array.from(items)
   if (list.length === 0)
     return
@@ -47,7 +49,7 @@ export function staggerGrid(items: Element[] | NodeListOf<Element>, options: Sta
   gsap.set(list, from)
 
   ScrollTrigger.batch(list, {
-    start: 'top 88%',
+    start,
     // Reveal de entrada: pasa una sola vez por elemento, no se repite al
     // volver a scrollear sobre la sección (ver reveal.ts / headline.ts, que
     // ya son single-shot por defecto de GSAP).

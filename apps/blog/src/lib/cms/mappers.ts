@@ -11,11 +11,19 @@ import { groupIntoSections } from './sections'
  * que existe un CMS; si el contrato cambia, se toca solo este archivo.
  */
 
-/** Ícono por categoría (los íconos viven en el blog, no en el CMS). */
+/**
+ * Ícono por categoría: estático, los mismos SVG que usa la web para cada servicio (copiados a `src/icons`, el CMS
+ * no guarda íconos). Una categoría nueva sin ícono cae en `FALLBACK_ICON` hasta que se agregue aquí.
+ * `desarrollo-web` y `procesos` son las categorías anteriores, que se retiran cuando sus artículos se reasignen.
+ */
 const CATEGORY_ICONS: Record<string, string> = {
-  'branding': 'expert-huella',
+  'growth-planning': 'category-growth-planning',
+  'inbound-marketing': 'category-inbound-marketing',
+  'smart-selling': 'category-smart-selling',
+  'automatizacion-ia': 'category-automatizacion-ia',
+  'innovacion-estrategica': 'category-innovacion-estrategica',
+  'branding': 'category-branding',
   'desarrollo-web': 'expert-window',
-  'inbound-marketing': 'expert-iman',
   'procesos': 'category-procesos',
 }
 const FALLBACK_ICON = 'category-procesos'

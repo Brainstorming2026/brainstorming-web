@@ -1,28 +1,32 @@
 ---
 import { Icon } from 'astro-icon/components'
-import { siteUrl } from '@/lib/site-urls'
+import { categories } from '@/lib/content'
 
 const currentPath = Astro.url.pathname
 
+// Las categorías vienen del CMS (mismo orden que el menú "Soluciones" de la web). `short` es la versión compacta
+// para la barra horizontal; el menú móvil usa el nombre completo.
+const SHORT_LABELS: Record<string, string> = { 'automatizacion-ia': 'Automatización con IA' }
 const navLinks = [
-  { label: 'Blog', href: '/' },
-  { label: 'Branding', href: '/branding' },
-  { label: 'Desarrollo Web', href: '/desarrollo-web' },
-  { label: 'Inbound Marketing', href: '/inbound-marketing' },
-  { label: 'Proceso', href: '/procesos' },
+  { label: 'Blog', short: 'Blog', href: '/' },
+  ...categories.map(category => ({
+    label: category.label,
+    short: SHORT_LABELS[category.slug] ?? category.label,
+    href: `/${category.slug}`,
+  })),
 ]
 ---
 
 <header class="sticky top-0 z-50 border-b border-black/10 bg-white">
   <nav
-    class="mx-auto flex h-20 max-w-[1512px] items-center justify-between gap-6 px-6 lg:px-16"
+    class="mx-auto flex h-20 max-w-[1512px] items-center justify-between gap-6 px-6 xl:px-16"
     aria-label="Principal"
   >
-    <a href={siteUrl('web')} class="shrink-0" aria-label="Brainstorming — inicio">
+    <a href="/" class="shrink-0" aria-label="Brainstorming Blog — inicio">
       <img src="/brainstorming-icon-file.png" alt="Brainstorming" class="h-9 w-9" />
     </a>
 
-    <ul class="hidden items-center gap-1 lg:flex">
+    <ul class="hidden items-center gap-1 xl:flex">
       {
         navLinks.map((link) => {
           const isActive = link.href === currentPath
@@ -34,11 +38,11 @@ const navLinks = [
                 target={isExternal ? '_blank' : undefined}
                 rel={isExternal ? 'noopener noreferrer' : undefined}
                 class:list={[
-                  'block px-4 py-2 font-heading text-base font-bold transition-colors hover:text-primary',
+                  'block whitespace-nowrap px-3 py-2 font-heading text-sm font-bold 2xl:px-4 2xl:text-base transition-colors hover:text-primary',
                   isActive ? 'text-primary' : 'text-ink',
                 ]}
               >
-                {link.label}
+                {link.short}
               </a>
             </li>
           )
@@ -47,7 +51,7 @@ const navLinks = [
     </ul>
 
     <div class="ml-auto flex items-center gap-4">
-      <form action="/" method="get" class="hidden items-center overflow-hidden rounded-full border border-navy/40 lg:flex">
+      <form action="/" method="get" class="hidden items-center overflow-hidden rounded-full border border-navy/40 2xl:flex">
         <input
           type="search"
           name="q"
@@ -62,7 +66,7 @@ const navLinks = [
       <button
         type="button"
         data-open-subscribe-modal
-        class="hidden rounded-[10px] bg-primary px-6 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-primary-600 lg:inline-block"
+        class="hidden rounded-[10px] bg-primary px-6 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-primary-600 xl:inline-block"
       >
         Suscribirme
       </button>
@@ -70,7 +74,7 @@ const navLinks = [
       <button
         type="button"
         id="nav-toggle"
-        class="text-ink lg:hidden"
+        class="text-ink xl:hidden"
         aria-label="Abrir menú"
         aria-expanded="false"
         aria-controls="mobile-menu"
@@ -80,7 +84,18 @@ const navLinks = [
     </div>
   </nav>
 
-  <div id="mobile-menu" class="hidden border-t border-black/10 bg-white px-6 py-4 lg:hidden">
+  <div id="mobile-menu" class="hidden border-t border-black/10 bg-white px-6 py-4 xl:hidden">
+    <form action="/" method="get" class="mb-3 flex items-center overflow-hidden rounded-full border border-navy/40">
+      <input
+        type="search"
+        name="q"
+        placeholder="¿Buscas algo en específico?"
+        class="min-w-0 flex-1 bg-transparent px-4 py-2 font-body text-sm text-ink placeholder:text-dark-400 focus:outline-none"
+      />
+      <button type="submit" aria-label="Buscar" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-navy text-white transition-colors hover:bg-navy-600">
+        <Icon name="search" class="h-4 w-4" />
+      </button>
+    </form>
     <ul class="flex flex-col gap-1">
       {
         navLinks.map((link) => {

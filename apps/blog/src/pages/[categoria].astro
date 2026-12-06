@@ -51,7 +51,11 @@ const solucionesSlugs: Record<string, string> = {
   'branding': 'branding',
   'desarrollo-web': 'inbound-marketing#desarrollo-web',
   'inbound-marketing': 'inbound-marketing',
-  'procesos': 'optimizacion-procesos',
+  'procesos': 'automatizacion-ia',
+  'growth-planning': 'growth-planning',
+  'smart-selling': 'smart-selling',
+  'automatizacion-ia': 'automatizacion-ia',
+  'innovacion-estrategica': 'innovacion-estrategica',
 }
 ---
 
@@ -86,7 +90,7 @@ const solucionesSlugs: Record<string, string> = {
           : (
               <a
                 id="category-lead-magnet"
-                href={siteUrl('web', `/soluciones/${solucionesSlugs[category.slug]}`)}
+                href={siteUrl('web', `/soluciones/${solucionesSlugs[category.slug] ?? ''}`)}
                 target="_blank"
                 rel="noopener noreferrer"
                 class="mt-10 flex flex-col items-center justify-center rounded-[16px] bg-gradient-to-b from-primary to-navy px-8 py-12 text-center text-white transition-opacity hover:opacity-95"

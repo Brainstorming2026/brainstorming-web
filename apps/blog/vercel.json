@@ -1,5 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/desarrollo-web", "destination": "/inbound-marketing", "permanent": true },
+    { "source": "/procesos", "destination": "/automatizacion-ia", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",

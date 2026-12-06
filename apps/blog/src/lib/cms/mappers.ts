@@ -24,7 +24,8 @@ const CATEGORY_ICONS: Record<string, string> = {
   'innovacion-estrategica': 'category-innovacion-estrategica',
   'branding': 'category-branding',
   'desarrollo-web': 'expert-window',
-  'procesos': 'category-procesos',
+  // En producción esta categoría se renombró a "Automatización de Procesos con IA" y conserva el enlace /procesos.
+  'procesos': 'category-automatizacion-ia',
 }
 const FALLBACK_ICON = 'category-procesos'
 

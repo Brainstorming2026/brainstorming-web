@@ -1,9 +1,5 @@
 import type { ImageMetadata } from 'astro'
 import type { RichText } from '@/lib/cms/contract'
-import paginaWebLeadMagnet from '@/assets/guides/construir-pagina-web-5-pasos.webp'
-import mandamientosCommunityManager from '@/assets/guides/mandamientos-community-manager.webp'
-import plataformasEcommerceLeadMagnet from '@/assets/guides/plataformas-esenciales-ecommerce.webp'
-import posicionarMarcaGoogleLeadMagnet from '@/assets/guides/posicionar-marca-google.webp'
 import chatbotsMarketingIa from '@/assets/images/chatbots-marketing-ia/img-1.png'
 import consejosPaginaWebMovil from '@/assets/images/consejos-pagina-web-efectiva/img-1.png'
 import consejosPaginaWebNavegacion from '@/assets/images/consejos-pagina-web-efectiva/img-2.png'
@@ -33,6 +29,12 @@ import influencerCrowdPhones from '@/assets/images/que-es-un-influencer/img-3.pn
 import landingRocket from '@/assets/images/que-es-una-landing-page/img-1.png'
 import landingMockup from '@/assets/images/que-es-una-landing-page/img-2.png'
 import { siteUrl } from '@/lib/site-urls'
+import { guideCoverUrl } from '../../../../config/guide-files.ts'
+
+const paginaWebLeadMagnet = guideCoverUrl('construir-pagina-web-5-pasos')
+const mandamientosCommunityManager = guideCoverUrl('mandamientos-community-manager')
+const plataformasEcommerceLeadMagnet = guideCoverUrl('plataformas-esenciales-ecommerce')
+const posicionarMarcaGoogleLeadMagnet = guideCoverUrl('posicionar-marca-google')
 
 // Placeholder mientras se conecta Sanity (CMS). Cada articulo completo vive
 // aca hasta que el CMS resuelva el body real via GROQ — el template en

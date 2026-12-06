@@ -1,8 +1,10 @@
 ---
-import { Image } from 'astro:assets'
-import guideImg from '@/assets/guides/8-secretos-crear-tu-logo.webp'
 import iconDownload from '@/icons/guias-download.svg'
 import Layout from '@/layouts/Layout.astro'
+import { guideCoverUrl, guidePdfUrl } from '../../../../config/guide-files.ts'
+import GuideCover from '../../../../shared/GuideCover.astro'
+
+const guideImg = guideCoverUrl('8-secretos-crear-tu-logo')
 
 export const prerender = true
 ---
@@ -44,12 +46,12 @@ export const prerender = true
 
       <a
         id="notfound-card"
-        href="/pdfs/8-secretos-crear-tu-logo.pdf"
+        href={guidePdfUrl('8-secretos-crear-tu-logo')}
         target="_blank"
         rel="noopener noreferrer"
         class="mt-14 flex w-full flex-col items-center gap-6 rounded-[16px] bg-white p-6 text-left shadow-sm transition-transform hover:-translate-y-0.5 sm:flex-row"
       >
-        <Image src={guideImg} alt="" class="h-auto w-[140px] flex-shrink-0 rounded-[12px] object-cover" widths={[140, 280]} />
+        <GuideCover src={guideImg} alt="" class="h-auto w-[140px] flex-shrink-0 rounded-[12px] object-cover" />
         <div>
           <span class="inline-block rounded-full bg-mist px-3 py-1 font-heading text-[11px] font-bold tracking-wide text-primary">
             RECURSO GRATIS

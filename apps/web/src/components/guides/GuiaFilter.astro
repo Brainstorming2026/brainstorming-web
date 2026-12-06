@@ -2,7 +2,6 @@
 import type { Guide, GuideCategory } from '@/data/guides'
 import { Image } from 'astro:assets'
 import bgMiddle from '@/assets/guides/bg-middle.webp'
-import SmartImage from '@/components/common/SmartImage.astro'
 import GuiaLeadModal from '@/components/guides/GuiaLeadModal.astro'
 import { categoryLabels } from '@/data/guides'
 import iconBranding from '@/icons/expert-huella.svg'
@@ -11,6 +10,7 @@ import iconSales from '@/icons/expert-money.svg'
 import iconDesarrollo from '@/icons/expert-window.svg'
 import iconDownload from '@/icons/guias-download.svg'
 import iconOptimizacion from '@/icons/guides-optimizacion.svg'
+import GuideCover from '../../../../../shared/GuideCover.astro'
 
 interface Props { guides: Guide[] }
 const { guides } = Astro.props
@@ -68,7 +68,7 @@ return null
             <div class="category-group grid grid-cols-1 items-start gap-4 sm:grid-cols-2" data-category-group={cat.key}>
               {catGuides.map(guia => (
                 <div class="guide-card rounded-[16px] bg-white p-4" data-category={guia.category}>
-                  <SmartImage
+                  <GuideCover
                     src={guia.image}
                     alt={guia.title}
                     class="h-auto w-full rounded-[12px] object-cover"

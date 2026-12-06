@@ -1,6 +1,6 @@
 ---
 import type { ArticleLeadMagnet } from '@/data/articles'
-import SmartImage from '@/components/common/SmartImage.astro'
+import GuideCover from '../../../../../../shared/GuideCover.astro'
 
 interface Props {
   leadMagnet: ArticleLeadMagnet
@@ -25,7 +25,7 @@ const external = leadMagnet.ctaHref.startsWith('http')
   </div>
   {leadMagnet.image && (
     <div class="hidden aspect-square w-32 shrink-0 overflow-hidden rounded-2xl bg-white sm:block">
-      <SmartImage src={leadMagnet.image} alt="" class="h-full w-full object-cover" widths={[160, 320]} sizes="128px" loading="lazy" />
+      <GuideCover src={leadMagnet.image} alt="" class="h-full w-full object-cover" loading="lazy" />
     </div>
   )}
 </div>

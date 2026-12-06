@@ -1,12 +1,16 @@
 ---
 import { Image } from 'astro:assets'
-import guideCover from '@/assets/guides/mandamientos-community-manager.webp'
 import logo from '@/assets/logos/brainstorming-logo.webp'
 import TurnstileWidget from '@/components/common/TurnstileWidget.astro'
+
 import Layout from '@/layouts/Layout.astro'
+import { getGuides } from '@/lib/guides'
 import { siteUrl } from '@/lib/site-urls'
+import GuideCover from '../../../../../shared/GuideCover.astro'
 
 export const prerender = true
+
+const guideCover = (await getGuides()).find(guide => guide.slug === 'mandamientos-community-manager')?.coverUrl
 
 const title = '16 mandamientos para ser un buen Community Manager'
 
@@ -37,7 +41,7 @@ const faqs = [
       </a>
 
       <div class="mt-10 grid gap-6 rounded-[16px] bg-mist-100 p-4 sm:grid-cols-2 sm:items-center sm:gap-8 sm:p-6">
-        <Image src={guideCover} alt="" class="h-auto w-full rounded-[12px] object-cover" />
+        {guideCover && <GuideCover src={guideCover} alt="" class="h-auto w-full rounded-[12px] object-cover" />}
         <div>
           <h1 class="font-heading text-lg font-bold leading-snug text-dark sm:text-xl">{title}</h1>
           <a

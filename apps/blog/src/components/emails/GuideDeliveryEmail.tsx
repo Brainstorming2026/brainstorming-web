@@ -1,5 +1,6 @@
 import { Heading, Img, Link, Section, Text } from 'react-email'
 import { emailColors, EmailLayout } from '@/components/emails/EmailLayout'
+import { guideCoverUrl, guidePdfUrl } from '../../../../../config/guide-files.ts'
 
 export interface GuideDeliveryEmailProps {
   firstName: string
@@ -54,8 +55,8 @@ export function GuideDeliveryEmail({ firstName, guideTitle, guideUrl, guideImage
 GuideDeliveryEmail.PreviewProps = {
   firstName: 'Luis',
   guideTitle: '16 mandamientos para ser un buen Community Manager',
-  guideUrl: 'https://brainstorming.la/pdfs/mandamientos-community-manager.pdf',
-  guideImageUrl: 'https://brainstorming.la/email/guides/mandamientos-community-manager.png',
+  guideUrl: guidePdfUrl('mandamientos-community-manager'),
+  guideImageUrl: guideCoverUrl('mandamientos-community-manager'),
 } satisfies GuideDeliveryEmailProps
 
 export default GuideDeliveryEmail

@@ -1,3 +1,5 @@
+import { guideCoverUrl } from '../../../../../config/guide-files.ts'
+
 // Assets de email como URLs publicas absolutas (public/email/*.png).
 // Nunca base64: Gmail, Outlook y la mayoria de webmail bloquean imagenes
 // data-URI embebidas en el HTML del correo por antispam — funcionan en un
@@ -18,9 +20,5 @@ export const SOCIAL_ICON_URLS: Record<string, string> = {
   'footer-tiktok': `${EMAIL_ASSETS_BASE}/footer-tiktok.png`,
 }
 
-// Portada de la guia — el archivo vive en apps/web/public/email/guides/
-// (mismo dominio que el logo, ver comentario arriba). El nombre siempre
-// coincide con el slug de `data/guides.ts`.
-export function guideCoverEmailUrl(slug: string): string {
-  return `${EMAIL_ASSETS_BASE}/guides/${slug}.png`
-}
+// Las portadas de correo también se sirven desde R2.
+export const guideCoverEmailUrl = guideCoverUrl

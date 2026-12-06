@@ -1,3 +1,5 @@
+import { guideCoverUrl } from '../../../../../config/guide-files.ts'
+
 const EMAIL_ASSETS_BASE = 'https://brainstorming.la/email'
 
 export const BRAINSTORMING_LOGO_URL = `${EMAIL_ASSETS_BASE}/logo.png`
@@ -10,9 +12,5 @@ export const SOCIAL_ICON_URLS: Record<string, string> = {
   'footer-tiktok': `${EMAIL_ASSETS_BASE}/footer-tiktok.png`,
 }
 
-// Portada de cada guia, generada 1:1 desde src/assets/guides/<slug>.webp
-// (ver public/email/guides/*.png) — el nombre de archivo siempre coincide
-// con el slug, asi que no hace falta mapear cada guia a mano.
-export function guideCoverEmailUrl(slug: string): string {
-  return `${EMAIL_ASSETS_BASE}/guides/${slug}.png`
-}
+// Las portadas de correo también se sirven desde R2.
+export const guideCoverEmailUrl = guideCoverUrl

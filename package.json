@@ -16,6 +16,7 @@
     "lint": "pnpm -r lint",
     "check": "pnpm -r check",
     "build": "pnpm -r build",
-    "verify": "pnpm lint && pnpm check && pnpm build"
+    "test:guide-storage": "node --test tests/guide-r2-assets.test.mjs",
+    "verify": "pnpm lint && pnpm check && pnpm build && pnpm test:guide-storage"
   }
 }

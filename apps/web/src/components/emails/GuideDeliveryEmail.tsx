@@ -1,5 +1,6 @@
 import { Button, Heading, Img, Section, Text } from 'react-email'
 import { emailColors, EmailLayout } from '@/components/emails/EmailLayout'
+import { guideCoverUrl, guidePdfUrl } from '../../../../../config/guide-files.ts'
 
 export interface GuideDeliveryEmailProps {
   firstName: string
@@ -64,8 +65,8 @@ export function GuideDeliveryEmail({ firstName, guideTitle, guideUrl, guideImage
 GuideDeliveryEmail.PreviewProps = {
   firstName: 'Luis',
   guideTitle: '8 secretos que tu diseñador nunca te dirá al momento de crear tu logo',
-  guideUrl: 'https://brainstorming.la/pdfs/8-secretos-crear-tu-logo.pdf',
-  guideImageUrl: 'https://brainstorming.la/email/guides/8-secretos-crear-tu-logo.png',
+  guideUrl: guidePdfUrl('8-secretos-crear-tu-logo'),
+  guideImageUrl: guideCoverUrl('8-secretos-crear-tu-logo'),
 } satisfies GuideDeliveryEmailProps
 
 export default GuideDeliveryEmail
